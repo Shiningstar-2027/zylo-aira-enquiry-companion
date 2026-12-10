@@ -12,8 +12,8 @@
       "capability": "code: owner dashboard (/admin)",
       "source": "frontend/src/pages/Admin.jsx + components/admin",
       "outcome": "migrate",
-      "status": "built, unverified",
-      "next_action": "check signed in as the owner once the owner email is confirmed"
+      "status": "verified with a temporary test owner",
+      "next_action": "none"
     },
     {
       "capability": "code: Aira chat widget",
@@ -40,15 +40,15 @@
       "capability": "auth identities",
       "source": "single seeded owner (ADMIN_EMAIL in backend/.env, not read)",
       "outcome": "migrate",
-      "status": "pending",
-      "next_action": "user confirms owner email; owner verifies email and sets a new password on first visit"
+      "status": "owner email admin@zyloailab.com listed; pending",
+      "next_action": "owner sets up access on /auth and confirms the emailed link"
     },
     {
       "capability": "authorization",
       "source": "JWT bearer on /api/admin/*",
       "outcome": "migrate",
-      "status": "partly verified: signed-out visitors get no leads; owner path unverified",
-      "next_action": "check signed in as the owner"
+      "status": "verified: signed-out visitors get no leads, owner sees and updates them",
+      "next_action": "none"
     },
     {
       "capability": "uploaded file bytes",
@@ -61,8 +61,8 @@
       "capability": "external provider: AI (Claude Sonnet 5.5 via Emergent LLM key)",
       "source": "emergentintegrations",
       "outcome": "replace platform key with Lovable AI Gateway, keep model",
-      "status": "verified for chat and summary; daily brief unverified",
-      "next_action": "generate a brief signed in as the owner"
+      "status": "verified",
+      "next_action": "none"
     },
     {
       "capability": "external provider: PostHog + emergent-main.js",
