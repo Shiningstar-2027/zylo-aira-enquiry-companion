@@ -78,9 +78,9 @@
 }
 
 :root {
-  /* Zylo brand: Deep Midnight Navy + Electric Teal, nothing else. */
+  /* Zylo brand: Deep Midnight Navy + Logo Blue (#1492F5, token still named aqua), nothing else. */
   --ink: oklch(0.21 0.034 263.4);
-  --aqua: oklch(0.746 0.13 183.3);
+  --aqua: oklch(0.649 0.177 249.9);
   --radius: 0.875rem;
   --background: oklch(1 0 0);
   --foreground: var(--ink);
