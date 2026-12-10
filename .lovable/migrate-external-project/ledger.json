@@ -1,0 +1,23 @@
+{
+  "source": "code-archive (Emergent export: FastAPI + MongoDB backend, CRA frontend, Expo stub)",
+  "capabilities": [
+    {"capability": "code: public website (/)", "source": "frontend/src/pages/Home.jsx + components/site", "outcome": "migrate", "status": "pending", "next_action": "port to TanStack routes"},
+    {"capability": "code: owner dashboard (/admin)", "source": "frontend/src/pages/Admin.jsx + components/admin", "outcome": "migrate", "status": "pending", "next_action": "port; protect with Lovable Cloud sign-in + admin role"},
+    {"capability": "code: Aira chat widget", "source": "components/aira + backend /api/aira/*", "outcome": "migrate", "status": "pending", "next_action": "port with streaming server route"},
+    {"capability": "schema", "source": "MongoDB collections leads, conversations, briefs, users, login_attempts", "outcome": "migrate", "status": "pending", "next_action": "create leads, conversations, briefs, user_roles, owner_emails in Lovable Cloud; login_attempts replaced by built-in sign-in protection"},
+    {"capability": "records", "source": "MongoDB (no export in archive)", "outcome": "migrate", "status": "pending", "next_action": "ask user for JSON/CSV exports of leads, conversations, briefs"},
+    {"capability": "auth identities", "source": "single seeded owner (ADMIN_EMAIL in backend/.env, not read)", "outcome": "migrate", "status": "pending", "next_action": "user confirms owner email; owner verifies email and sets a new password on first visit"},
+    {"capability": "authorization", "source": "JWT bearer on /api/admin/*", "outcome": "migrate", "status": "pending", "next_action": "admin role in user_roles, RLS + server checks"},
+    {"capability": "uploaded file bytes", "source": "two generated images on static.prod-images.emergentagent.com", "outcome": "migrate", "status": "pending", "next_action": "copy to Lovable assets"},
+    {"capability": "external provider: AI (Claude Sonnet 5.5 via Emergent LLM key)", "source": "emergentintegrations", "outcome": "replace platform key with Lovable AI Gateway, keep model", "status": "pending", "next_action": "wire and test chat, summary, brief"},
+    {"capability": "external provider: PostHog + emergent-main.js", "source": "frontend/public/index.html", "outcome": "drop (Emergent platform telemetry, not user-owned)", "status": "accepted", "next_action": "none"},
+    {"capability": "public endpoints", "source": "/api/enquiries, /api/audit-requests, /api/aira/*", "outcome": "migrate as app-internal server functions and /api/aira/chat; no external callers found", "status": "pending", "next_action": "verify"},
+    {"capability": "callbacks / webhooks", "source": "none in app code", "outcome": "none", "status": "accepted", "next_action": "none"},
+    {"capability": "schedules", "source": ".emergent/cron (platform watcher only, no app jobs)", "outcome": "drop (platform metadata)", "status": "accepted", "next_action": "none"},
+    {"capability": "secrets", "source": "MONGO_URL, DB_NAME, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, EMERGENT_LLM_KEY", "outcome": "none needed: all replaced by Lovable Cloud and Lovable AI", "status": "accepted", "next_action": "none"},
+    {"capability": "mobile app", "source": "mobile/ (Expo template stub showing one image, no features)", "outcome": "not migrated (empty template)", "status": "accepted", "next_action": "none"},
+    {"capability": "owner password change", "source": "/api/auth/change-password", "outcome": "migrate", "status": "pending", "next_action": "port to Lovable Cloud auth"},
+    {"capability": "cutover", "source": "old Emergent deployment", "outcome": "user publishes here and points domain when ready", "status": "pending", "next_action": "user"},
+    {"capability": "verification", "source": "-", "outcome": "-", "status": "pending", "next_action": "build, forms, chat, dashboard checks"}
+  ]
+}

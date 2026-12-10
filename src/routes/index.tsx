@@ -1,23 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/site/Navbar";
+import { Hero } from "@/components/site/Hero";
+import { Services } from "@/components/site/Services";
+import { Products } from "@/components/site/Products";
+import { HowItWorks } from "@/components/site/HowItWorks";
+import { AuditOffer } from "@/components/site/AuditOffer";
+import { About } from "@/components/site/About";
+import { Industries } from "@/components/site/Industries";
+import { Contact } from "@/components/site/Contact";
+import { Footer } from "@/components/site/Footer";
+import { AiraWidget } from "@/components/aira/AiraWidget";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Zylo AI Lab — Build Smarter. Convert Faster. Scale Effortlessly.";
+const DESCRIPTION =
+  "Bengaluru-based AI-first digital agency: custom web and mobile apps, AI chat and voice agents, AI creatives and intelligent automation for growing businesses.";
+
+// The home route ships no og:image, so serve-time hosting can inject the project's social preview.
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div data-testid="home-page">
+      <Navbar />
+      <main>
+        <Hero />
+        <Services />
+        <Products />
+        <HowItWorks />
+        <AuditOffer />
+        <About />
+        <Industries />
+        <Contact />
+      </main>
+      <Footer />
+      <AiraWidget />
+      <WhatsAppButton />
     </div>
   );
 }
