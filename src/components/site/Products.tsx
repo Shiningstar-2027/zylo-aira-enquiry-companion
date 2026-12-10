@@ -49,11 +49,11 @@ export const Products = () => (
     <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
       <p className="eyebrow">Zylo Products</p>
       <h2 className="mt-4 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">Plug-and-play AI, ready to deploy for your business.</h2>
-      <div className="mt-16 grid gap-5 md:grid-cols-3">
+      <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3">
         {PRODUCTS.map(({ id, name, problem, copy, cta, service, Visual }) => (
           <article key={id} data-testid={`product-card-${id}`}
             className="lift flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-7 hover:border-aqua/50">
-            <div className="flex min-h-[96px] items-center rounded-xl border border-white/10 bg-ink p-4"><Visual /></div>
+            <div className="flex min-h-[96px] items-center overflow-hidden rounded-xl border border-white/10 bg-ink p-4"><Visual /></div>
             <h3 className="mt-7 text-xl font-semibold">{name}</h3>
             <p className="mt-3 text-sm text-slate-400"><span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">Problem · </span>{problem}</p>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-200"><span className="font-mono text-[11px] uppercase tracking-widest text-aqua">Solution · </span>{copy}</p>
