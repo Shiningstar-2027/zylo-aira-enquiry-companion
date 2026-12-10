@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Visitor writes (enquiries, audit requests, Aira chats) go through server functions or `/api/aira/chat` using the admin client; no table grants anon access. Why: visitors must never read leads.
+- Owner access is the `admin` role in `user_roles`, granted by a trigger when a verified email is listed in `owner_emails`; every admin server function calls `assertOwner`. Why: never trust the client for who is the owner.
+- Lead business rules (temperature, stats, checklist effects) live in `src/lib/lead-rules.ts` with tests in `src/test/lead-rules.test.ts`. Why: one tested place for rules the owner relies on.
+- AI calls use `streamText`/`generateText` in `src/lib/aira.server.ts`, each with a labelled non-AI fallback. Why: the site must keep working when AI is unavailable.
+- Brand colours are only the `ink` and `aqua` tokens in `src/styles.css` plus neutral slates. Why: two-colour brand rule.
