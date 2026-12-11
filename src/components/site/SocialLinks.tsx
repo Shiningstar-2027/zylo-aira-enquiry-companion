@@ -1,9 +1,10 @@
-import { Instagram, Facebook, Youtube } from "lucide-react";
+import { Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
 
 const LINKS = [
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/zylo_ai_lab/", Icon: Instagram },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597173026518", Icon: Facebook },
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/channel/UCLY086pBwvsSh2BUB5lfWwQ", Icon: Youtube },
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/zylo-ai-lab", Icon: Linkedin },
 ];
 
 export const SocialLinks = ({ prefix, small = false }: { prefix: string; small?: boolean }) => (

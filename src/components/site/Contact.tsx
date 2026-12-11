@@ -61,7 +61,7 @@ export const Contact = () => {
           <ul className="mt-8 space-y-4 text-sm" data-testid="contact-details">
             <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-aqua" /><span className="text-slate-200" data-testid="contact-address">46/5 10th Cross, Manjunatha Layout, Marathahalli, Bengaluru</span></li>
             <li className="flex items-center gap-3"><Phone className="h-4 w-4 shrink-0 text-aqua" /><a href="tel:+917411085246" className="text-slate-200 transition-colors duration-200 hover:text-aqua" data-testid="contact-phone-link">+91 74110 85246</a></li>
-            <li className="flex items-center gap-3"><Mail className="h-4 w-4 shrink-0 text-aqua" /><a href="mailto:Info@Zyloailab.in" className="text-slate-200 transition-colors duration-200 hover:text-aqua" data-testid="contact-email-link">Info@Zyloailab.in</a></li>
+            <li className="flex items-center gap-3"><Mail className="h-4 w-4 shrink-0 text-aqua" /><a href="mailto:Info@Zyloailab.com" className="text-slate-200 transition-colors duration-200 hover:text-aqua" data-testid="contact-email-link">Info@Zyloailab.com</a></li>
           </ul>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-testid="contact-whatsapp-btn"
             className="mt-6 inline-flex items-center gap-2 rounded-full border border-aqua/60 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-aqua/10">

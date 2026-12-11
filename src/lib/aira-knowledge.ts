@@ -19,7 +19,7 @@ PRODUCTS (showcase solutions delivered for clients)
 HOW WE WORK: 1) Identify the business challenge and opportunity. 2) Build the right AI-powered digital solution. 3) Grow customer engagement, conversions, and operational efficiency.
 CORE VALUES: Outcome Over Hype; Agile Craftsmanship; Empowerment by Design.
 INDUSTRIES: Healthcare & Dental Clinics; E-commerce & D2C; Real Estate; Education & EdTech; Hospitality; Professional Services; B2B Consultancies; Growing Businesses & Startups.
-CONTACT: Address 46/5 10th Cross, Manjunatha Layout, Marathahalli, Bengaluru. Mobile +91 7411085246. Email Info@Zyloailab.in.
+CONTACT: Address 46/5 10th Cross, Manjunatha Layout, Marathahalli, Bengaluru. Mobile +91 7411085246. Email Info@Zyloailab.com.
 `;
 
 export const AIRA_SYSTEM = `You are Aira, Zylo AI Lab's AI assistant on the company website.
