@@ -4,6 +4,7 @@ import { CheckCircle2, Loader2, MessageCircle, MapPin, Phone, Mail } from "lucid
 import { toast } from "sonner";
 import { errMsg, openAira } from "@/lib/site-events";
 import { submitEnquiry } from "@/lib/leads.functions";
+import { enquirySchema } from "@/lib/lead-validation";
 import { SERVICE_OPTIONS, INDUSTRY_OPTIONS } from "@/lib/content";
 import { WHATSAPP_URL, WhatsAppIcon } from "./WhatsAppButton";
 import { ZSelect } from "./ZSelect";
@@ -40,9 +41,11 @@ export const Contact = () => {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!form.service) { toast.error("Please select what you need."); return; }
+    const validated = enquirySchema.safeParse(form);
+    if (!validated.success) { toast.error(validated.error.issues[0]?.message ?? "Please complete the required fields."); return; }
     setState("loading");
     try {
-      await send({ data: form });
+      await send({ data: validated.data });
       setState("done");
       setForm(EMPTY);
     } catch (err) {
@@ -92,9 +95,9 @@ export const Contact = () => {
           ) : (
             <form onSubmit={submit} className="grid gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:grid-cols-2 sm:p-8" data-testid="contact-form">
               <Field label="Name *"><input required value={form.name} onChange={set("name")} className={field} placeholder="Your name" data-testid="contact-name-input" /></Field>
-              <Field label="Business Name"><input value={form.business_name} onChange={set("business_name")} className={field} placeholder="Company" data-testid="contact-business-input" /></Field>
-              <Field label="Email *"><input required type="email" value={form.email} onChange={set("email")} className={field} placeholder="you@company.com" data-testid="contact-email-input" /></Field>
-              <Field label="Phone / WhatsApp"><input value={form.phone} onChange={set("phone")} className={field} placeholder="+91" data-testid="contact-phone-input" /></Field>
+              <Field label="Business Name *"><input required maxLength={160} value={form.business_name} onChange={set("business_name")} className={field} placeholder="Company" data-testid="contact-business-input" /></Field>
+              <Field label="Email *"><input required maxLength={200} type="email" value={form.email} onChange={set("email")} className={field} placeholder="you@company.com" data-testid="contact-email-input" /></Field>
+              <Field label="Phone / WhatsApp *"><input required type="tel" maxLength={40} value={form.phone} onChange={set("phone")} className={field} placeholder="+91" data-testid="contact-phone-input" /></Field>
               <Field label="Industry">
                 <ZSelect value={form.industry} onChange={(v) => setForm((f) => ({ ...f, industry: v }))} options={INDUSTRY_OPTIONS} placeholder="Select industry" testid="contact-industry-select" />
               </Field>

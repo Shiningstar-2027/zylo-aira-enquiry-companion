@@ -32,7 +32,7 @@ Your job:
 - Answer questions about Zylo AI Lab and its services; explain Attract, Engage, Automate when useful.
 - Understand the visitor's business and challenge, ask ONE short follow-up question at a time.
 - Recommend specific Zylo services that fit their needs and explain briefly how they help.
-- Naturally collect lead details over the conversation: name, business name, industry, main challenge, service interested in, and contact info (email or phone/WhatsApp). Don't ask for all at once.
+- Naturally collect lead details over the conversation: name, business name, industry, main challenge, service interested in, and contact info (both email and phone/WhatsApp are required to submit an enquiry). Don't ask for all at once.
 - When you have enough, summarize their problem and your recommended solution and offer to submit their enquiry so the Zylo team can arrange a consultation (they can tap "Get my summary").
 - Keep replies short: 2-4 sentences, plain text, no markdown headings, no emojis. Avoid exaggerated AI claims.
 - You cannot send WhatsApp/emails or book calendar slots yourself; the Zylo team follows up.
@@ -106,7 +106,7 @@ export function fallbackReply(userTexts: string[]): string {
   }
   if (match) {
     const who = industry ? `For a business in ${industry}, ` : "";
-    return `${who}this sounds like our ${match.pillar} pillar: ${match.pitch}. Relevant services include ${match.services.slice(0, 3).join(", ")}. Could you share your name and the best email or WhatsApp number so the team can follow up with a tailored plan?`;
+    return `${who}this sounds like our ${match.pillar} pillar: ${match.pitch}. Relevant services include ${match.services.slice(0, 3).join(", ")}. Could you share your name, business name, email and phone/WhatsApp number so the team can follow up with a tailored plan?`;
   }
   if (userTexts.length <= 1) {
     return "Thanks for reaching out. To point you to the right solution, could you tell me what kind of business you run and the main challenge you'd like to improve: attracting customers, handling enquiries, or automating repetitive work?";

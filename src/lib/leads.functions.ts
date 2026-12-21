@@ -1,21 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { insertLead, loadConversation, storeConversation, generateText } from "./aira.server";
-import { EMAIL_RE, SUMMARY_SYSTEM, fallbackSummary, parseJsonObject } from "./aira-knowledge";
+import { SUMMARY_SYSTEM, fallbackSummary, parseJsonObject } from "./aira-knowledge";
 import { airaTemperature, auditTemperature, formTemperature } from "./lead-rules";
+import { enquirySchema, auditSchema, submitSchema } from "./lead-validation";
 import type { LeadSummary } from "./lead-types";
 
 const sessionId = z.string().min(8).max(64);
-
-const enquirySchema = z.object({
-  name: z.string().trim().min(1).max(120),
-  business_name: z.string().trim().max(160).default(""),
-  email: z.email().max(200),
-  phone: z.string().trim().max(40).default(""),
-  industry: z.string().max(80).default(""),
-  service: z.string().min(1).max(80),
-  description: z.string().max(2000).default(""),
-});
 
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((d) => enquirySchema.parse(d))
@@ -23,16 +14,6 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     const id = await insertLead({ ...data, source: "website_form", temperature: formTemperature(data) });
     return { id, ok: true };
   });
-
-const auditSchema = z.object({
-  name: z.string().trim().min(1).max(120),
-  business_name: z.string().trim().min(1).max(160),
-  email: z.email().max(200),
-  phone: z.string().trim().max(40).default(""),
-  industry: z.string().max(80).default(""),
-  website: z.string().trim().max(300).default(""),
-  goal: z.string().min(1).max(80),
-});
 
 export const submitAuditRequest = createServerFn({ method: "POST" })
   .inputValidator((d) => auditSchema.parse(d))
@@ -91,28 +72,9 @@ export const getAiraSummary = createServerFn({ method: "POST" })
     return { summary, mode, error: null };
   });
 
-const submitSchema = z.object({
-  session_id: sessionId,
-  name: z.string().trim().min(1).max(120),
-  business_name: z.string().max(160).default(""),
-  email: z.string().trim().max(200).default(""),
-  phone: z.string().trim().max(40).default(""),
-  industry: z.string().max(120).default(""),
-  service_interested: z.string().max(120).default(""),
-  challenge: z.string().max(2000).default(""),
-  recommended_solution: z.string().max(2000).default(""),
-  potential_services: z.array(z.string().max(120)).max(20).default([]),
-  lead_status: z.enum(["New", "Warm", "Hot"]).default("New"),
-  next_action: z.string().max(1000).default(""),
-});
-
 export const submitAiraEnquiry = createServerFn({ method: "POST" })
   .inputValidator((d) => submitSchema.parse(d))
   .handler(async ({ data }): Promise<{ ok: boolean; error: string | null }> => {
-    if (!data.email && !data.phone) return { ok: false, error: "Please share an email or phone/WhatsApp number" };
-    if (data.email && !new RegExp(`^${EMAIL_RE.source}$`).test(data.email)) {
-      return { ok: false, error: "Please enter a valid email address" };
-    }
     const conv = await loadConversation(data.session_id);
     const id = await insertLead({
       name: data.name, business_name: data.business_name, email: data.email, phone: data.phone,

@@ -1,8 +1,9 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, type FormEvent, type ChangeEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { errMsg } from "@/lib/site-events";
 import { submitAiraEnquiry } from "@/lib/leads.functions";
+import { contactDetailsSchema } from "@/lib/lead-validation";
 import type { LeadSummary } from "@/lib/lead-types";
 
 const Row = ({ label, value, testid }: { label: string; value: string; testid: string }) => (
@@ -27,14 +28,16 @@ export const LeadSummaryCard = ({ data, sessionId, submitted, onSubmitted, onRes
   const [err, setErr] = useState("");
   const set = (k: keyof typeof contact) => (e: ChangeEvent<HTMLInputElement>) => setContact((c) => ({ ...c, [k]: e.target.value }));
 
-  const submit = async () => {
-    if (!contact.name.trim() || !(contact.email.trim() || contact.phone.trim())) {
-      setErr("Please add your name and an email or phone/WhatsApp number.");
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const validated = contactDetailsSchema.safeParse(contact);
+    if (!validated.success) {
+      setErr(validated.error.issues[0]?.message ?? "Please complete the required fields.");
       return;
     }
     setBusy(true); setErr("");
     try {
-      const res = await sendEnquiry({ data: { ...s, ...contact, session_id: sessionId } });
+      const res = await sendEnquiry({ data: { ...s, ...validated.data, session_id: sessionId } });
       if (res.ok) onSubmitted();
       else setErr(res.error ?? "Could not submit your enquiry.");
     } catch (e) { setErr(errMsg(e)); } finally { setBusy(false); }
@@ -62,17 +65,17 @@ export const LeadSummaryCard = ({ data, sessionId, submitted, onSubmitted, onRes
           <button onClick={onRestart} data-testid="aira-start-new-btn" className="mt-3 text-xs font-semibold text-aqua">Start a new conversation</button>
         </div>
       ) : (
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <input className={input} placeholder="Your name *" value={contact.name} onChange={set("name")} data-testid="aira-summary-name-input" />
-          <input className={input} placeholder="Business name" value={contact.business_name} onChange={set("business_name")} data-testid="aira-summary-business-input" />
-          <input className={input} placeholder="Email" value={contact.email} onChange={set("email")} data-testid="aira-summary-email-input" />
-          <input className={input} placeholder="Phone / WhatsApp" value={contact.phone} onChange={set("phone")} data-testid="aira-summary-phone-input" />
+        <form onSubmit={submit} className="mt-4 grid grid-cols-2 gap-2">
+          <input required maxLength={120} aria-label="Your name *" className={input} placeholder="Your name *" value={contact.name} onChange={set("name")} data-testid="aira-summary-name-input" />
+          <input required maxLength={160} aria-label="Business name *" className={input} placeholder="Business name *" value={contact.business_name} onChange={set("business_name")} data-testid="aira-summary-business-input" />
+          <input required type="email" maxLength={200} aria-label="Email *" className={input} placeholder="Email *" value={contact.email} onChange={set("email")} data-testid="aira-summary-email-input" />
+          <input required type="tel" maxLength={40} aria-label="Phone / WhatsApp *" className={input} placeholder="Phone / WhatsApp *" value={contact.phone} onChange={set("phone")} data-testid="aira-summary-phone-input" />
           {err && <p className="col-span-2 text-xs text-red-600" data-testid="aira-summary-error">{err}</p>}
-          <button onClick={submit} disabled={busy} data-testid="aira-submit-enquiry-btn"
+          <button type="submit" disabled={busy} data-testid="aira-submit-enquiry-btn"
             className="col-span-2 mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-aqua py-2.5 text-sm font-semibold text-ink disabled:opacity-60">
             {busy && <Loader2 className="h-4 w-4 animate-spin" />} Submit My Enquiry
           </button>
-        </div>
+        </form>
       )}
     </div>
   );

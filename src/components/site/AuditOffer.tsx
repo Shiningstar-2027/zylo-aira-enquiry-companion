@@ -4,6 +4,7 @@ import { CheckCircle2, Loader2, Search, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { errMsg } from "@/lib/site-events";
 import { submitAuditRequest } from "@/lib/leads.functions";
+import { auditSchema } from "@/lib/lead-validation";
 import { INDUSTRY_OPTIONS } from "@/lib/content";
 import { ZSelect } from "./ZSelect";
 
@@ -27,8 +28,10 @@ export const AuditOffer = () => {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!form.goal) { toast.error("Please choose your main goal."); return; }
+    const validated = auditSchema.safeParse(form);
+    if (!validated.success) { toast.error(validated.error.issues[0]?.message ?? "Please complete the required fields."); return; }
     setState("loading");
-    try { await send({ data: form }); setState("done"); setForm(EMPTY); }
+    try { await send({ data: validated.data }); setState("done"); setForm(EMPTY); }
     catch (err) { setState("idle"); toast.error(errMsg(err)); }
   };
 
@@ -58,9 +61,9 @@ export const AuditOffer = () => {
           ) : (
             <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-aqua/30 bg-white/[0.03] p-6 sm:grid-cols-2 sm:p-8" data-testid="audit-form">
               <input required value={form.name} onChange={set("name")} className={field} placeholder="Your name *" data-testid="audit-name-input" />
-              <input required value={form.business_name} onChange={set("business_name")} className={field} placeholder="Business name *" data-testid="audit-business-input" />
-              <input required type="email" value={form.email} onChange={set("email")} className={field} placeholder="Email *" data-testid="audit-email-input" />
-              <input value={form.phone} onChange={set("phone")} className={field} placeholder="Phone / WhatsApp" data-testid="audit-phone-input" />
+              <input required maxLength={160} value={form.business_name} onChange={set("business_name")} className={field} placeholder="Business name *" data-testid="audit-business-input" />
+              <input required maxLength={200} type="email" value={form.email} onChange={set("email")} className={field} placeholder="Email *" data-testid="audit-email-input" />
+              <input required type="tel" maxLength={40} value={form.phone} onChange={set("phone")} className={field} placeholder="Phone / WhatsApp *" data-testid="audit-phone-input" />
               <ZSelect value={form.industry} onChange={pick("industry")} options={INDUSTRY_OPTIONS} placeholder="Industry" testid="audit-industry-select" />
               <ZSelect value={form.goal} onChange={pick("goal")} options={GOALS} placeholder="Main goal *" testid="audit-goal-select" />
               <input value={form.website} onChange={set("website")} className={`${field} sm:col-span-2`} placeholder="Website or Instagram (optional)" data-testid="audit-website-input" />
