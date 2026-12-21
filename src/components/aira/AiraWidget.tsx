@@ -19,6 +19,7 @@ const Bubble = ({ role, content, i }: { role: "user" | "assistant"; content: str
 export const AiraWidget = () => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [topic, setTopic] = useState("");
   const [summary, setSummary] = useState<{ summary: LeadSummary; mode: string } | null>(null);
   const fetchSummary = useServerFn(getAiraSummary);
   const [loadingSummary, setLoadingSummary] = useState(false);
@@ -28,7 +29,13 @@ export const AiraWidget = () => {
   const userCount = chat.messages.filter((m) => m.role === "user").length;
 
   useEffect(() => {
-    const h = () => setOpen(true);
+    const h = (event: Event) => {
+      setOpen(true);
+      if (event instanceof CustomEvent && event.detail && typeof event.detail.topic === "string" && typeof event.detail.message === "string") {
+        setTopic(event.detail.topic);
+        setInput(event.detail.message);
+      }
+    };
     window.addEventListener("open-aira", h);
     return () => window.removeEventListener("open-aira", h);
   }, []);
@@ -53,7 +60,7 @@ export const AiraWidget = () => {
     } catch (e) { toast.error(errMsg(e)); } finally { setLoadingSummary(false); }
   };
 
-  const restart = () => { chat.reset(); setSummary(null); };
+  const restart = () => { chat.reset(); setSummary(null); setTopic(""); setInput(""); };
 
   return (
     <>
@@ -80,6 +87,7 @@ export const AiraWidget = () => {
               <button onClick={() => setOpen(false)} aria-label="Close chat" data-testid="aira-close-btn" className="grid h-8 w-8 place-items-center rounded-full text-slate-300 hover:bg-white/10"><X className="h-4 w-4" /></button>
             </div>
           </div>
+          {topic && <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-aqua/10 px-4 py-3 text-xs text-ink"><span className="min-w-0">Exploring: {topic}. Review the draft below, then send.</span><button aria-label="Clear topic" onClick={() => { setTopic(""); setInput(""); }} className="grid h-11 w-11 shrink-0 place-items-center"><X className="h-4 w-4" /></button></div>}
           {chat.fallback && (
             <p className="border-b border-slate-200 bg-slate-50 px-5 py-2 font-mono text-[11px] text-slate-600" data-testid="aira-fallback-banner">
               Demo / fallback mode — live AI is temporarily unavailable, guided responses shown.

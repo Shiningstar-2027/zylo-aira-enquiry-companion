@@ -246,4 +246,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal, .pulse-dot, .typing span { animation: none; opacity: 1; }
+  html { scroll-behavior: auto; }
 }

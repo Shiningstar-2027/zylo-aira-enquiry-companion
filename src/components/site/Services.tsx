@@ -1,5 +1,6 @@
 import { Megaphone, MessagesSquare, Workflow, ArrowUpRight } from "lucide-react";
 import { PILLARS } from "@/lib/content";
+import { openAiraContext } from "@/lib/site-events";
 
 const ICONS = { attract: Megaphone, engage: MessagesSquare, automate: Workflow };
 
@@ -35,6 +36,7 @@ export const Services = () => (
                   </li>
                 ))}
               </ul>
+              <button onClick={() => openAiraContext({ topic: p.title, message: `I'd like to explore ${p.title}. What would you recommend for my business?` })} className="mt-6 min-h-11 text-left text-sm font-semibold text-ink">Ask Aira about this →</button>
             </article>
           );
         })}

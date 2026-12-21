@@ -1,5 +1,5 @@
 import { ArrowRight, Globe, MessageCircle, Instagram, Phone } from "lucide-react";
-import { prefillService } from "@/lib/site-events";
+import { openAiraContext } from "@/lib/site-events";
 
 const StudioVisual = () => (
   <div className="flex items-end gap-3">
@@ -57,7 +57,7 @@ export const Products = () => (
             <h3 className="mt-7 text-xl font-semibold">{name}</h3>
             <p className="mt-3 text-sm text-slate-400"><span className="font-mono text-[11px] uppercase tracking-widest text-slate-500">Problem · </span>{problem}</p>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-200"><span className="font-mono text-[11px] uppercase tracking-widest text-aqua">Solution · </span>{copy}</p>
-            <button onClick={() => prefillService(service)} data-testid={`product-cta-${id}`}
+            <button onClick={() => openAiraContext({ topic: name, message: `I'm interested in ${name}, especially ${service}. How could it help my business?` })} data-testid={`product-cta-${id}`}
               className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-aqua">
               {cta} <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </button>

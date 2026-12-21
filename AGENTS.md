@@ -36,3 +36,4 @@ use the editor.
 - Lead business rules (temperature, stats, checklist effects) live in `src/lib/lead-rules.ts` with tests in `src/test/lead-rules.test.ts`. Why: one tested place for rules the owner relies on.
 - AI calls use `streamText`/`generateText` in `src/lib/aira.server.ts`, each with a labelled non-AI fallback. Why: the site must keep working when AI is unavailable.
 - Brand colours are only the `ink` and `aqua` tokens in `src/styles.css` plus neutral slates. Why: two-colour brand rule.
+- Showcase calculations live in client-safe `src/lib/diagnostic.ts` with tests; voice demos use pre-generated CDN audio with `preload="none"`, never runtime speech generation. Why: transparent estimates and no per-listen AI usage or initial audio downloads.

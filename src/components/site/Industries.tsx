@@ -1,4 +1,5 @@
 import { INDUSTRIES } from "@/lib/content";
+import { openAiraContext } from "@/lib/site-events";
 
 export const Industries = () => (
   <section className="bg-slate-50 py-24 lg:py-32" data-testid="industries-section">
@@ -11,6 +12,7 @@ export const Industries = () => (
             <Icon className="h-6 w-6 text-aqua" />
             <h3 className="mt-6 text-lg font-semibold text-ink transition-colors duration-200 group-hover:text-white">{name}</h3>
             <p className="mt-2 text-sm text-slate-600 transition-colors duration-200 group-hover:text-slate-300">{copy}</p>
+            <button onClick={() => openAiraContext({ topic: name, message: `I run a business in ${name}. How could AI help us capture enquiries and save time?` })} className="mt-5 min-h-11 text-sm font-semibold text-ink group-hover:text-aqua">Explore with Aira →</button>
           </div>
         ))}
       </div>

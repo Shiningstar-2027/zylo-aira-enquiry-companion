@@ -19,7 +19,7 @@ export const submitAuditRequest = createServerFn({ method: "POST" })
   .inputValidator((d) => auditSchema.parse(d))
   .handler(async ({ data }) => {
     const description =
-      `Free AI Growth Audit request. Main goal: ${data.goal}.` + (data.website ? ` Website/social: ${data.website}` : "");
+      `Free AI Growth Audit request. Main goal: ${data.goal}.` + (data.website ? ` Website/social: ${data.website}` : "") + (data.diagnostic ? `\n${data.diagnostic}` : "");
     const id = await insertLead({
       name: data.name, business_name: data.business_name, email: data.email, phone: data.phone,
       industry: data.industry, service: "Free AI Growth Audit", description, source: "audit",

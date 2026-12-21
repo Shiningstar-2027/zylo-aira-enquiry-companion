@@ -29,6 +29,7 @@ export const auditSchema = z.object({
   industry: z.string().max(80).default(""),
   website: z.string().trim().max(300).default(""),
   goal: z.string().min(1).max(80),
+  diagnostic: z.string().max(1200).default(""),
 });
 
 export const submitSchema = z.object({

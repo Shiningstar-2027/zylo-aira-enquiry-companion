@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2, Search, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
@@ -9,7 +9,7 @@ import { INDUSTRY_OPTIONS } from "@/lib/content";
 import { ZSelect } from "./ZSelect";
 
 const GOALS = ["Attract more customers", "Convert more enquiries", "Automate repetitive work", "Not sure yet — advise me"];
-const EMPTY = { name: "", business_name: "", email: "", phone: "", industry: "", website: "", goal: "" };
+const EMPTY = { name: "", business_name: "", email: "", phone: "", industry: "", website: "", goal: "", diagnostic: "" };
 const field = "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-hidden transition-colors duration-200 focus:border-aqua";
 const INCLUDES = [
   "A review of your website, social and enquiry channels",
@@ -24,6 +24,18 @@ export const AuditOffer = () => {
   const send = useServerFn(submitAuditRequest);
   const set = (k: keyof typeof EMPTY) => (e: ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const pick = (k: keyof typeof EMPTY) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  useEffect(() => {
+    const handle = (event: Event) => {
+      if (!(event instanceof CustomEvent) || !event.detail) return;
+      const details = event.detail;
+      if (typeof details.industry !== "string" || typeof details.goal !== "string" || typeof details.diagnostic !== "string") return;
+      setForm((f) => ({ ...f, industry: details.industry, goal: details.goal, diagnostic: details.diagnostic.slice(0, 1200) }));
+      setState("idle");
+    };
+    window.addEventListener("prefill-audit", handle);
+    return () => window.removeEventListener("prefill-audit", handle);
+  }, []);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -60,6 +72,7 @@ export const AuditOffer = () => {
             </div>
           ) : (
             <form onSubmit={submit} className="grid gap-4 rounded-2xl border border-aqua/30 bg-white/[0.03] p-6 sm:grid-cols-2 sm:p-8" data-testid="audit-form">
+              {form.diagnostic && <div className="rounded-xl border border-aqua/30 bg-aqua/10 p-4 text-sm sm:col-span-2"><p>Your diagnostic estimate will accompany this request.</p><details className="mt-2 text-xs text-slate-300"><summary className="cursor-pointer py-2">Review included estimate</summary><p>{form.diagnostic}</p></details><button type="button" onClick={() => setForm((f) => ({ ...f, diagnostic: "" }))} className="min-h-11 text-xs font-semibold text-aqua">Remove estimate</button></div>}
               <input required value={form.name} onChange={set("name")} className={field} placeholder="Your name *" data-testid="audit-name-input" />
               <input required maxLength={160} value={form.business_name} onChange={set("business_name")} className={field} placeholder="Business name *" data-testid="audit-business-input" />
               <input required maxLength={200} type="email" value={form.email} onChange={set("email")} className={field} placeholder="Email *" data-testid="audit-email-input" />

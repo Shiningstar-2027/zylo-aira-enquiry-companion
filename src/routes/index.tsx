@@ -11,6 +11,8 @@ import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { AiraWidget } from "@/components/aira/AiraWidget";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { Diagnostic } from "@/components/site/Diagnostic";
+import { VoiceShowcase } from "@/components/site/VoiceShowcase";
 
 const TITLE = "Zylo AI Lab — Build Smarter. Convert Faster. Scale Effortlessly.";
 const DESCRIPTION =
@@ -39,7 +41,9 @@ function Home() {
         <Hero />
         <Services />
         <Products />
+        <VoiceShowcase />
         <HowItWorks />
+        <Diagnostic />
         <AuditOffer />
         <About />
         <Industries />
