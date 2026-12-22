@@ -4,7 +4,7 @@ import { getAiraConversation } from "@/lib/leads.functions";
 
 const SESSION_KEY = "zylo_aira_session";
 export const GREETING =
-  "Hi! I'm Aira, Zylo AI Lab's AI assistant. Tell me a little about your business and what you're looking to improve. I'll help you explore the right AI solution.";
+  "Hi! I'm Aira, Zylo AI Lab's AI assistant. Ask a question about our solutions, then connect with our team using the enquiry form.";
 
 export type UiMessage = { role: "user" | "assistant"; content: string; mode?: string };
 

@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import { MessageCircle, X, Send, Sparkles, RotateCcw, FileText, Loader2 } from "lucide-react";
-import { toast } from "sonner";
-import { errMsg } from "@/lib/site-events";
-import { getAiraSummary } from "@/lib/leads.functions";
+import { MessageCircle, X, Send, Sparkles, RotateCcw, Loader2 } from "lucide-react";
+import { enquiryReady, fallbackSummary } from "@/lib/aira-knowledge";
 import type { LeadSummary } from "@/lib/lead-types";
 import { useAiraChat, GREETING } from "./useAiraChat";
 import { LeadSummaryCard } from "./LeadSummaryCard";
@@ -21,12 +18,15 @@ export const AiraWidget = () => {
   const [input, setInput] = useState("");
   const [topic, setTopic] = useState("");
   const [summary, setSummary] = useState<{ summary: LeadSummary; mode: string } | null>(null);
-  const fetchSummary = useServerFn(getAiraSummary);
-  const [loadingSummary, setLoadingSummary] = useState(false);
   const chat = useAiraChat();
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
-  const userCount = chat.messages.filter((m) => m.role === "user").length;
+  useEffect(() => {
+    if (!summary && enquiryReady(chat.messages, chat.streaming)) {
+      const userTexts = chat.messages.filter((m) => m.role === "user").map((m) => m.content);
+      setSummary({ summary: fallbackSummary(userTexts), mode: "guided" });
+    }
+  }, [chat.messages, chat.streaming, summary]);
 
   useEffect(() => {
     const h = (event: Event) => {
@@ -47,17 +47,7 @@ export const AiraWidget = () => {
     const text = input.trim();
     if (!text || chat.streaming) return;
     setInput("");
-    setSummary(null);
     chat.send(text);
-  };
-
-  const getSummary = async () => {
-    setLoadingSummary(true);
-    try {
-      const data = await fetchSummary({ data: { session_id: chat.sessionId } });
-      if (data.summary) setSummary({ summary: data.summary, mode: data.mode });
-      else toast.error(data.error ?? "Could not prepare your summary.");
-    } catch (e) { toast.error(errMsg(e)); } finally { setLoadingSummary(false); }
   };
 
   const restart = () => { chat.reset(); setSummary(null); setTopic(""); setInput(""); };
@@ -101,15 +91,9 @@ export const AiraWidget = () => {
             {chat.submitted && !summary && <p className="rounded-xl bg-aqua/10 px-4 py-3 text-xs text-ink" data-testid="aira-submitted-note">Your enquiry from this conversation has been submitted. The Zylo team will be in touch.</p>}
             <div ref={endRef} />
           </div>
-          {userCount >= 2 && !summary && !chat.submitted && (
-            <button onClick={getSummary} disabled={loadingSummary || chat.streaming} data-testid="aira-get-summary-btn"
-              className="mx-4 mb-2 inline-flex items-center justify-center gap-2 rounded-full border border-aqua py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-aqua/10 disabled:opacity-50">
-              {loadingSummary ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />} Get my summary & submit enquiry
-            </button>
-          )}
           <form onSubmit={onSend} className="flex items-center gap-2 border-t border-slate-200 p-3">
             <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} aria-label="Message to Aira" placeholder="Tell Aira about your business..." data-testid="aira-chat-input"
-              className="flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-hidden focus:border-aqua" />
+              className="min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-hidden focus:border-aqua" />
             <button disabled={chat.streaming || !input.trim()} aria-label="Send message" data-testid="aira-send-btn"
               className="grid h-10 w-10 place-items-center rounded-full bg-aqua text-ink transition-transform duration-200 hover:scale-105 disabled:opacity-40">
               {chat.streaming ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}

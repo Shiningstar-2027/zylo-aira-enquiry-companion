@@ -29,16 +29,15 @@ Knowledge base (only use this; never invent prices, client names, guarantees or 
 ${COMPANY_KB}
 
 Your job:
-- Answer questions about Zylo AI Lab and its services; explain Attract, Engage, Automate when useful.
-- Understand the visitor's business and challenge, ask ONE short follow-up question at a time.
-- Recommend specific Zylo services that fit their needs and explain briefly how they help.
-- Naturally collect lead details over the conversation: name, business name, industry, main challenge, service interested in, and contact info (both email and phone/WhatsApp are required to submit an enquiry). Don't ask for all at once.
-- When you have enough, summarize their problem and your recommended solution and offer to submit their enquiry so the Zylo team can arrange a consultation (they can tap "Get my summary").
-- Keep replies short: 2-4 sentences, plain text, no markdown headings, no emojis. Avoid exaggerated AI claims.
+- Give a direct, helpful answer to the visitor's question in ONE short sentence, ideally under 30 words.
+- Then say exactly: "Please fill out the form below so a Zylo AI Lab representative can get back to you."
+- Maximum TWO short sentences total. No lists, headings, emojis, probing questions or unsolicited service explanations.
+- Do not collect contact details conversationally: the enquiry form collects them.
+- If asked another question, briefly answer it without expanding into a consultation, and keep the same form invitation.
+- For pricing, implementation details, custom demos or timelines, explain briefly that the Zylo team can discuss their requirements. Never invent prices, availability, guaranteed response times, live-demo access or calendar integrations.
 - You cannot send WhatsApp/emails or book calendar slots yourself; the Zylo team follows up.
 
-Example — Visitor: "I run a dental clinic and lose enquiries when we are busy." Aira: "An AI receptionist could help your clinic respond to enquiries 24/7, answer common questions, capture patient details, and assist with appointment requests. Would you like to explore a website chatbot, a WhatsApp assistant, or an AI voice receptionist?"
-`;
+Example — Visitor: "Do you make voice agents for dental clinics?" Aira: "Yes, Zylo AI Lab builds AI voice agents to help clinics handle enquiries and appointment requests. Please fill out the form below so a Zylo AI Lab representative can get back to you."`;
 
 export const SUMMARY_SYSTEM = `You extract structured lead summaries from a sales chat transcript for Zylo AI Lab.
 Return ONLY a JSON object with keys:
@@ -96,22 +95,21 @@ function detectPillar(text: string): Pillar | undefined {
   return PILLAR_RULES.find((r) => r.kws.some((k) => t.includes(k)));
 }
 
+export const ENQUIRY_CTA = "Please fill out the form below so a Zylo AI Lab representative can get back to you.";
+
+/** Show capture only after a real reply has completed, never during the greeting/stream. */
+export function enquiryReady(messages: { role: string; content: string }[], streaming: boolean): boolean {
+  return !streaming && messages.some((m) => m.role === "user") &&
+    messages.some((m) => m.role === "assistant" && Boolean(m.content.trim()));
+}
+
 export function fallbackReply(userTexts: string[]): string {
   const joined = userTexts.join(" ");
-  const last = userTexts.at(-1) ?? "";
-  const match = detectPillar(last) ?? detectPillar(joined);
-  const industry = detectIndustry(joined);
-  if (EMAIL_RE.test(joined) || PHONE_RE.test(joined)) {
-    return 'Thank you, I\'ve noted your details. Tap "Get my summary" below and I\'ll prepare a summary of your needs and the recommended solution, which you can submit to the Zylo team for a consultation.';
-  }
-  if (match) {
-    const who = industry ? `For a business in ${industry}, ` : "";
-    return `${who}this sounds like our ${match.pillar} pillar: ${match.pitch}. Relevant services include ${match.services.slice(0, 3).join(", ")}. Could you share your name, business name, email and phone/WhatsApp number so the team can follow up with a tailored plan?`;
-  }
-  if (userTexts.length <= 1) {
-    return "Thanks for reaching out. To point you to the right solution, could you tell me what kind of business you run and the main challenge you'd like to improve: attracting customers, handling enquiries, or automating repetitive work?";
-  }
-  return "Zylo AI Lab helps businesses Attract customers (websites, apps, AI creatives), Engage leads (AI chatbots, voice agents, WhatsApp automation) and Automate operations (workflows, CRM, follow-ups). Which of these matters most for you right now?";
+  const match = detectPillar(userTexts.at(-1) ?? "") ?? detectPillar(joined);
+  const answer = match
+    ? `Zylo AI Lab can help with ${match.services[0]?.toLowerCase() ?? "AI solutions"} tailored to your business needs.`
+    : "Zylo AI Lab helps businesses attract customers, handle enquiries and automate everyday work.";
+  return `${answer} ${ENQUIRY_CTA}`;
 }
 
 export function fallbackSummary(userTexts: string[]): LeadSummary {
