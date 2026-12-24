@@ -4,6 +4,7 @@ import { LegalPage } from "@/components/site/LegalPage";
 const title = "Privacy Policy | Zylo AI Lab";
 const description = "How Zylo AI Lab handles enquiries, Aira conversations, website analytics and browser storage, and how to contact us about your information.";
 export const Route = createFileRoute("/privacy-policy")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title }, { name: "description", content: description },
     { property: "og:title", content: title }, { property: "og:description", content: description },

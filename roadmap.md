@@ -1,3 +1,5 @@
 # Current work
-- [x] Add tailored Privacy Policy and Terms & Conditions pages.
-- [x] Link both pages in the footer and verify desktop and phone navigation.
+- [x] Add legal consent notices to all three enquiry forms.
+- [x] Add a chat-storage privacy note below Aira’s input.
+- [x] Create and link the public-page sitemap in the footer and robots file.
+- [x] Verify notices, links and sitemap on desktop and phones.

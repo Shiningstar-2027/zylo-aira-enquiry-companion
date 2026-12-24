@@ -4,6 +4,7 @@ import { enquiryReady, fallbackSummary } from "@/lib/aira-knowledge";
 import type { LeadSummary } from "@/lib/lead-types";
 import { useAiraChat, GREETING } from "./useAiraChat";
 import { LeadSummaryCard } from "./LeadSummaryCard";
+import { Link } from "@tanstack/react-router";
 
 const Bubble = ({ role, content, i }: { role: "user" | "assistant"; content: string; i: number | string }) => (
   <div className={`flex ${role === "user" ? "justify-end" : "justify-start"}`} data-testid={`aira-message-${role}-${i}`}>
@@ -91,7 +92,8 @@ export const AiraWidget = () => {
             {chat.submitted && !summary && <p className="rounded-xl bg-aqua/10 px-4 py-3 text-xs text-ink" data-testid="aira-submitted-note">Your enquiry from this conversation has been submitted. The Zylo team will be in touch.</p>}
             <div ref={endRef} />
           </div>
-          <form onSubmit={onSend} className="flex items-center gap-2 border-t border-slate-200 p-3">
+          <div className="border-t border-slate-200 p-3">
+          <form onSubmit={onSend} className="flex items-center gap-2">
             <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} aria-label="Message to Aira" placeholder="Tell Aira about your business..." data-testid="aira-chat-input"
               className="min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm outline-hidden focus:border-aqua" />
             <button disabled={chat.streaming || !input.trim()} aria-label="Send message" data-testid="aira-send-btn"
@@ -99,6 +101,10 @@ export const AiraWidget = () => {
               {chat.streaming ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </button>
           </form>
+          <p className="mt-2 text-center text-[11px] leading-relaxed text-slate-500" data-testid="aira-privacy-note">
+            Chats may be stored · <Link to="/privacy-policy" className="underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">Privacy Policy</Link>
+          </p>
+          </div>
         </div>
       )}
     </>

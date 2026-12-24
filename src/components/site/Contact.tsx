@@ -9,6 +9,7 @@ import { SERVICE_OPTIONS, INDUSTRY_OPTIONS } from "@/lib/content";
 import { WHATSAPP_URL, WhatsAppIcon } from "./WhatsAppButton";
 import { ZSelect } from "./ZSelect";
 import { SocialLinks } from "./SocialLinks";
+import { FormConsent } from "./FormConsent";
 
 const EMPTY = { name: "", business_name: "", email: "", phone: "", industry: "", service: "", description: "" };
 const field = "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-hidden transition-colors duration-200 focus:border-aqua";
@@ -107,6 +108,7 @@ export const Contact = () => {
               <div className="sm:col-span-2">
                 <Field label="Brief description"><textarea rows={4} value={form.description} onChange={set("description")} className={field} placeholder="What would you like to improve?" data-testid="contact-description-input" /></Field>
               </div>
+              <FormConsent dark />
               <button disabled={state === "loading"} data-testid="contact-submit-btn"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-aqua px-7 py-3.5 font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-60 sm:col-span-2 sm:w-fit">
                 {state === "loading" && <Loader2 className="h-4 w-4 animate-spin" />} Submit Enquiry

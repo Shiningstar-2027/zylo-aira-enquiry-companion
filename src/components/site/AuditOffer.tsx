@@ -7,6 +7,7 @@ import { submitAuditRequest } from "@/lib/leads.functions";
 import { auditSchema } from "@/lib/lead-validation";
 import { INDUSTRY_OPTIONS } from "@/lib/content";
 import { ZSelect } from "./ZSelect";
+import { FormConsent } from "./FormConsent";
 
 const GOALS = ["Attract more customers", "Convert more enquiries", "Automate repetitive work", "Not sure yet — advise me"];
 const EMPTY = { name: "", business_name: "", email: "", phone: "", industry: "", website: "", goal: "", diagnostic: "" };
@@ -80,6 +81,7 @@ export const AuditOffer = () => {
               <ZSelect value={form.industry} onChange={pick("industry")} options={INDUSTRY_OPTIONS} placeholder="Industry" testid="audit-industry-select" />
               <ZSelect value={form.goal} onChange={pick("goal")} options={GOALS} placeholder="Main goal *" testid="audit-goal-select" />
               <input value={form.website} onChange={set("website")} className={`${field} sm:col-span-2`} placeholder="Website or Instagram (optional)" data-testid="audit-website-input" />
+              <FormConsent dark />
               <button disabled={state === "loading"} data-testid="audit-submit-btn"
                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-aqua px-7 py-3.5 font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-60 sm:col-span-2 sm:w-fit">
                 {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Request My Free Audit <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

@@ -5,6 +5,7 @@ import { errMsg } from "@/lib/site-events";
 import { submitAiraEnquiry } from "@/lib/leads.functions";
 import { contactDetailsSchema } from "@/lib/lead-validation";
 import type { LeadSummary } from "@/lib/lead-types";
+import { FormConsent } from "@/components/site/FormConsent";
 
 const input = "w-full rounded-lg border border-slate-200 min-h-11 px-3 py-2 text-sm outline-hidden focus:border-aqua";
 
@@ -53,6 +54,7 @@ export const LeadSummaryCard = ({ data, sessionId, submitted, onSubmitted, onRes
           <input required type="email" maxLength={200} aria-label="Email *" className={input} placeholder="Email *" value={contact.email} onChange={set("email")} data-testid="aira-summary-email-input" />
           <input required type="tel" maxLength={40} aria-label="Phone / WhatsApp *" className={input} placeholder="Phone / WhatsApp *" value={contact.phone} onChange={set("phone")} data-testid="aira-summary-phone-input" />
           {err && <p className="col-span-full text-xs text-red-600" data-testid="aira-summary-error">{err}</p>}
+          <FormConsent />
           <button type="submit" disabled={busy} data-testid="aira-submit-enquiry-btn"
             className="col-span-full mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-aqua py-2.5 text-sm font-semibold text-ink disabled:opacity-60">
             {busy && <Loader2 className="h-4 w-4 animate-spin" />} Connect with Zylo Representative

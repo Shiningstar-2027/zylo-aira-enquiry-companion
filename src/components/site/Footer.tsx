@@ -18,6 +18,7 @@ export const Footer = () => (
         <nav aria-label="Footer legal links" className="flex flex-wrap gap-x-5">
           <Link to="/privacy-policy" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-aqua">Privacy Policy</Link>
           <Link to="/terms-and-conditions" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-aqua">Terms &amp; Conditions</Link>
+          <a href="/sitemap.xml" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-aqua">Sitemap</a>
         </nav>
         <div className="flex flex-wrap items-center gap-5">
         <span>© {new Date().getFullYear()} Zylo AI Lab · Bengaluru</span>

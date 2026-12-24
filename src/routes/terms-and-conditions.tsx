@@ -4,6 +4,7 @@ import { LegalPage } from "@/components/site/LegalPage";
 const title = "Terms & Conditions | Zylo AI Lab";
 const description = "Terms for using Zylo AI Lab’s website, enquiries, Ask Aira, recorded voice demonstrations and illustrative time and rupee estimates.";
 export const Route = createFileRoute("/terms-and-conditions")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title }, { name: "description", content: description },
     { property: "og:title", content: title }, { property: "og:description", content: description },

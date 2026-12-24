@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://zylo-aira-enquiry-companion.lovable.app/sitemap.xml

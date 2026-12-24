@@ -17,6 +17,7 @@ import { IndustryInsights } from "@/components/admin/IndustryInsights";
 import { SettingsDialog } from "@/components/admin/SettingsDialog";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Owner Dashboard — Zylo AI Lab" },

@@ -8,6 +8,7 @@ const bodySchema = z.object({ session_id: z.string().min(8).max(64), message: z.
 
 // Called by the Aira chat widget on the website; streams the reply as server-sent events.
 export const Route = createFileRoute("/api/aira/chat")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {
