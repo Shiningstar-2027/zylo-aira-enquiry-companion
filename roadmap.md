@@ -1,4 +1,3 @@
 # Current work
-- [x] Shorten Aira replies and replace probing with a polite form invitation.
-- [x] Automatically show and retain a compact enquiry form after the first completed reply.
-- [x] Test first-reply capture, continued questions, required fields and phone layout.
+- [x] Add tailored Privacy Policy and Terms & Conditions pages.
+- [x] Link both pages in the footer and verify desktop and phone navigation.

@@ -12,11 +12,17 @@ export const Footer = () => (
         <div className="mt-4"><SocialLinks prefix="footer" /></div>
       </div>
       <nav className="flex flex-wrap gap-6 text-sm">
-        {NAV_LINKS.map((l) => <a key={l.href} href={l.href} className="transition-colors duration-200 hover:text-aqua">{l.label}</a>)}
+        {NAV_LINKS.map((l) => <Link key={l.href} to="/" hash={l.href.slice(1)} className="transition-colors duration-200 hover:text-aqua">{l.label}</Link>)}
       </nav>
-      <div className="flex items-center gap-5 text-xs">
+      <div className="flex flex-col gap-3 text-xs">
+        <nav aria-label="Footer legal links" className="flex flex-wrap gap-x-5">
+          <Link to="/privacy-policy" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-aqua">Privacy Policy</Link>
+          <Link to="/terms-and-conditions" className="inline-flex min-h-11 items-center transition-colors duration-200 hover:text-aqua">Terms &amp; Conditions</Link>
+        </nav>
+        <div className="flex flex-wrap items-center gap-5">
         <span>© {new Date().getFullYear()} Zylo AI Lab · Bengaluru</span>
         <Link to="/admin" data-testid="footer-owner-login-link" className="rounded-full border border-white/15 px-3 py-1 transition-colors duration-200 hover:border-aqua hover:text-aqua">Owner Login</Link>
+        </div>
       </div>
     </div>
   </footer>
